@@ -31,8 +31,8 @@ dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.6
-  apple_maps_flutter: ^3.0.0
-  geolocator: ^13.0.0  # <--- Make sure this line exists here
+  apple_maps_flutter: ^1.4.0  # <--- Change this from ^3.0.0
+  geolocator: ^13.0.0 # <--- Make sure this line exists here
 
 dev_dependencies:
   flutter_test:
