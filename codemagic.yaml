@@ -1,0 +1,33 @@
+workflows:
+  ios-unsigned-build:
+    name: iOS Unsigned IPA Build
+    max_build_duration: 30
+    instance_type: mac_mini_m2 # High performance for Apple Maps/Native compilation
+    environment:
+      flutter: stable
+      xcode: latest
+    scripts:
+      - name: Get Flutter packages
+        script: | 
+          flutter pub get
+      - name: Install Pods
+        script: |
+          cd ios && pod install
+      - name: Build Flutter iOS (Unsigned)
+        script: | 
+          # We build the .app and then package it manually since --no-codesign 
+          # prevents the standard 'flutter build ipa' command from finishing.
+          flutter build ios --release --no-codesign
+      - name: Package as Unsigned IPA
+        script: | 
+          # Manually package the .app folder into an .ipa file
+          mkdir -p Payload
+          cp -r build/ios/iphoneos/Runner.app Payload/
+          zip -r ios_build_unsigned.ipa Payload
+          rm -rf Payload
+    artifacts:
+      - ios_build_unsigned.ipa
+    publishing:
+      email:
+        recipients:
+          - brianmata_23@yahoo.com # Change this to your email

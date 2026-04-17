@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "bikeUI",
+      "request": "launch",
+      "type": "dart",
+      "args": [
+        "--web-browser-flag=--window-size=667,375"
+      ]
+    }
+  ]
+}
